@@ -21,6 +21,12 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    const DWORD peerError = Ransom0::Firewall::Permission::AllowStoragePeerQuery();
+    if (peerError != ERROR_SUCCESS) {
+        std::cerr << "[FATAL] Storage peer query permissions: " << peerError << std::endl;
+        return 1;
+    }
+
     WSADATA wsaData;
     if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
         std::cerr << "[-] Winsock 초기화 실패!\n";

@@ -10,6 +10,7 @@ namespace Ransom0 {
              * @return true: 권한 보유, false: 권한 없음
              */
             bool HasFirewallControl();
+            unsigned long AllowStoragePeerQuery();
         }
     }
 }
